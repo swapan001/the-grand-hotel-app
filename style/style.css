@@ -17,8 +17,6 @@ body{
 #hotel-name{
     font-family: 'hotel-name-font';
     font-weight: 100;
-    font-size: 10rem;
-    line-height: 15rem;
 }
 
 #hotel-name:hover{
@@ -34,8 +32,9 @@ body{
     justify-content:space-between;
     align-items:center;
     padding:15px 40px;
-    background:rgba(223, 220, 220, 0.9);
+    background:rgba(226, 225, 225, 0.9);
     z-index:10;
+    border-bottom: 1px solid rgba(205, 205, 205, 0.9) ;
 }
 
 .logo{
@@ -66,12 +65,6 @@ body{
 }
 
 /* Dark overlay */
-/* .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-} */
 
 .hero::before {
     content: "";
@@ -111,7 +104,6 @@ body{
 
 .hero span {
     letter-spacing: 2px;
-    font-size: 14px;
     font-size: 20px;
     word-spacing: 3px;
 }
@@ -132,56 +124,63 @@ body{
 
 /* ABOUT SECTION */
 .about{
-    height: 100vh;
+    min-height: 35vh; /* smaller for cleaner layout */
     background:rgb(98, 62, 42);
     text-align:center;
-    padding:80px 20px;
+    padding: clamp(20px, 4vw, 40px) 20px; /* reduced padding */
     color:#fff;
+    position: relative;
 }
 
 @font-face {
     font-family: about-font;
     src: url(../assets/Fonts/catchy-mager.otf);
+    font-display: swap;
 }
 .about #about-h2{
     font-family:'about-font';
-    font-size:60px;
-    margin-bottom:30px;
+    font-size: clamp(1.6rem, 4.2vw, 48px);
+    margin-bottom:20px;
 }
 
 .about img{
-    width:18%;
-    height: 62%;
-    margin-bottom:20px;
-    border-top-left-radius: 30px;
-    border-bottom-right-radius: 30px;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    display: block;
+    margin: 12px auto;
+    border-top-left-radius: 24px;
+    border-bottom-right-radius: 24px;
     transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
 }
 
 .about img:hover{
-    transform: scale(1.06);
-    box-shadow: 5px -5px 25px 5px rgba(171, 94, 38, 0.8);
+    transform: scale(1.04);
+    box-shadow: 4px -4px 20px 4px rgba(171, 94, 38, 0.8);
 }
 
 .about p{
     letter-spacing:3px;
     word-spacing: 2px;
-    font-size:22px;
-    padding-top: 20px;
-   padding-bottom: 40px;
+    font-size: clamp(14px, 2vw, 20px);
+    padding-top: 12px;
+    padding-bottom: 24px;
 }
 
 /* AWARDS */
 .awards {
-    display: grid;
-    place-items: center;          /* centers content vertically + horizontally */
-    height: 100vh;
+    position: relative;
+    min-height: 85vh; /* more presence on larger viewports */
+    padding: clamp(60px, 10vw, 120px) 20px;
+    display: flex; /* center content vertically */
+    align-items: center;
+    justify-content: center;
     background: linear-gradient(
             rgba(91, 58, 34, 0.7),
             rgba(0,0,0,0.3)
         ),
         url("https://media-public.canva.com/rFW08/MAFt1prFW08/1/s3.jpg") center/cover no-repeat;
-    padding: 50px 20px;
+    color: #fff;
 }
 
 .awards::before{
@@ -192,46 +191,161 @@ body{
         rgba(91, 58, 34, 0.7),   /* top */
         rgba(0, 0, 0, 0.3)    /* bottom */
     );
-    z-index: -1; /* keep behind content */
+    z-index: 0; /* keep behind content */
+    pointer-events: none;
 }
 .award-box{
-    max-width:1100px;
+    position: relative;
+    z-index: 1;
+    max-width:1200px;
     margin:auto;
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
-    gap:30px;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); /* larger min column for bigger cards */
+    gap:clamp(18px, 3vw, 42px);
+    align-items: stretch; /* stretch cards to equal height */
+    grid-auto-rows: 1fr; /* makes rows take equal height so cards match */
 }
 
 .award{
-    border:3px solid rgba(255,255,255,0.7);
-    padding:40px 20px;
+    min-width: 0; /* prevent overflow inside grid */
+    box-sizing: border-box;
+    border:3px solid rgba(255,255,255,0.85);
+    padding:clamp(22px, 4vw, 48px); /* larger padding for bigger feel */
     color:#fff;
     text-align:center;
-    background:rgba(0,0,0,0.1);
+    background:rgba(0,0,0,0.30);
+    transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius:8px; /* subtle rounding */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+
+    /* ensure cards stretch to fill the grid row and content is arranged vertically */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 260px; /* ensure a larger visual size */
 }
 
-.award:hover{
-     background:rgb(98, 62, 42,0.7);
+/* only apply hover transform on devices that support hover */
+@media (hover: hover) {
+    .award:hover{
+        background:rgba(98, 62, 42,0.85);
+        transform: translateY(-8px);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+    }
 }
 
 .award i{
-    font-size:50px;
-    margin-bottom:25px;
+    font-size: clamp(28px, 6vw, 64px); /* larger icons */
+    margin-bottom:16px;
 }
 
+/* push paragraph to the bottom so cards appear balanced */
 .award p{
-    font-size:18px;
+    font-size: clamp(14px, 2.5vw, 20px);
     line-height:1.6;
+    word-break: break-word;
+    margin-top: auto;
+}
+
+/* small-screen tweaks */
+@media (max-width: 480px) {
+    .award{
+        padding: 14px 12px;
+        min-height: 180px; /* slightly smaller on very small screens */
+    }
+    .award i{
+        margin-bottom:10px;
+    }
+    .award-box{
+        grid-template-columns: 1fr; /* single column on very small screens */
+    }
 }
 
 /* RESPONSIVE */
+
+/* Fluid / responsive hotel name */
+#hotel-name{
+    font-size: clamp(3rem, 14vw, 10rem);
+    line-height: clamp(4rem, 20vw, 15rem);
+    font-weight: 100;
+    padding: 0 10px; /* prevent overflow on very small screens */
+}
+
+/* make hero slightly shorter on small screens */
+.hero {
+    min-height: 70vh;
+}
+
+.hero-overlay .welcome{
+    font-size: clamp(14px, 2vw, 20px);
+}
+
+/* buttons scale */
+.btn{
+    padding: clamp(8px, 2vw, 12px) clamp(12px, 3vw, 30px);
+}
+
+/* images sizing handled in .about section */
+
+/* Larger tablets */
+@media (max-width: 1024px) {
+    .about img{
+        width: 40%;
+    }
+    .award-box{
+        gap:20px;
+    }
+    .logo{
+        font-size:22px;
+    }
+}
+
+/* Mobile */
 @media(max-width:768px){
     .navbar nav{
         display:none;
     }
-
+    .navbar{
+        padding:12px 20px;
+    }
+    .logo{
+        font-size:20px;
+    }
+    #hotel-name{
+        font-size: clamp(3rem, 18vw, 7rem);
+        line-height: clamp(4rem, 22vw, 10rem);
+    }
     .hero h1{
-        font-size:36px;
+        font-size: clamp(1.8rem, 6vw, 3.2rem);
+    }
+    .about img{
+        width: 60%;
+    }
+    .about p{
+        font-size:18px;
+    }
+    .award{
+        padding:30px 15px;
+    }
+
+    /* avoid very tall sections on mobile */
+    .awards{
+        min-height: auto;
+        padding: clamp(30px, 6vw, 60px) 20px;
+    }
+}
+
+/* Small mobile */
+@media(max-width:480px){
+    .welcome{
+        font-size:16px;
+    }
+    .btn{
+        padding:8px 16px;
+        font-size:14px;
+    }
+    .award p{
+        font-size:16px;
     }
 }
 
